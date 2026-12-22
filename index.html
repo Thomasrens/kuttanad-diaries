@@ -153,18 +153,21 @@
     </footer>
 
     <script>
-        document.getElementById('bookingForm').addEventListener('submit', function(e) {
-            e.preventDefault();
+        function checkAvailability() {
+    const name = document.getElementById('name').value;
+    const date = document.getElementById('date').value;
+    const pkg = document.getElementById('package').value;
 
-            const name = document.getElementById('name').value;
-            const phone = document.getElementById('phone').value;
-            const date = document.getElementById('date').value;
-            const pkg = document.getElementById('package').value;
+    if (!date || !name) {
+        alert('Please enter your name and travel date.');
+        return;
+    }
 
-            const text = `Hello, my name is ${name}. My phone number is ${phone}. I want to book the ${pkg} on ${date}.`;
-            const url = `https://wa.me/917510488202?text=${encodeURIComponent(text)}`;
+    const msg = `Hello, my name is ${name}. I want to check availability for ${pkg} on ${date}.`;
+    const url = `https://wa.me/917510488202?text=${encodeURIComponent(msg)}`;
+    window.open(url, '_blank');
+}
 
-            window.open(url, '_blank');
         });
     </script>
 </body>
