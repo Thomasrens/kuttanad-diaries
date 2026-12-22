@@ -154,17 +154,20 @@
     </footer>
 
     <script>
-        document.getElementById('bookingForm').addEventListener('submit', function (e) {
-    e.preventDefault();
-    const name = document.getElementById('name').value.trim();
-    const phone = document.getElementById('phone').value.trim();
-    const pkg = document.getElementById('package').value;
-    const date = document.getElementById('date').value;
+       document.getElementById('bookingForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  
+  const name = document.getElementById('name').value;
+  const phone = document.getElementById('phone').value;
+  const date = document.getElementById('date').value;
+  const package = document.getElementById('package').value;
 
-    const message = `Hello, I would like to book an inquiry.\n\nName: ${name}\nPhone: ${phone}\nPackage: ${pkg}\nDate: ${date}`;
-    const whatsappUrl = `https://wa.me/917510488202?text=${encodeURIComponent(message)}`;
+  const text = `Hello, my name is ${name}. My phone number is ${phone}. I want to book the ${package} on ${date}.`;
+  const url = `https://wa.me/917510488202?text=${encodeURIComponent(text)}`;
+  
+  window.open(url, '_blank');
+});
 
-    window.open(whatsappUrl, '_blank');
 });
 
     </script>
