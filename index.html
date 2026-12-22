@@ -48,8 +48,7 @@
 <body>
     <header>
         <nav>
-<a href="https://wa.me/917510488202" target="_blank">Contact on WhatsApp</a>
-
+            <a href="https://wa.me/917510488202" target="_blank">Contact on WhatsApp</a>
             <a href="#" class="logo">Kuttanad Diaries</a>
             <ul>
                 <li><a href="#places">Destinations</a></li>
@@ -154,22 +153,19 @@
     </footer>
 
     <script>
-       document.getElementById('bookingForm').addEventListener('submit', function(e) {
-  e.preventDefault();
-  
-  const name = document.getElementById('name').value;
-  const phone = document.getElementById('phone').value;
-  const date = document.getElementById('date').value;
-  const package = document.getElementById('package').value;
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
 
-  const text = `Hello, my name is ${THOMAS RENS}. My phone number is ${917510488202}. I want to book the ${package} on ${date}.`;
-  const url = `https://wa.me/917510488202?text=${encodeURIComponent(text)}`;
-  
-  window.open(url, '_blank');
-});
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const date = document.getElementById('date').value;
+            const pkg = document.getElementById('package').value;
 
-});
+            const text = `Hello, my name is ${name}. My phone number is ${phone}. I want to book the ${pkg} on ${date}.`;
+            const url = `https://wa.me/917510488202?text=${encodeURIComponent(text)}`;
 
+            window.open(url, '_blank');
+        });
     </script>
 </body>
 </html>
