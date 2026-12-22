@@ -143,6 +143,9 @@
                     <input type="date" id="date" required />
                 </div>
                 <button type="submit" class="btn" style="width:100%;">Send Inquiry</button>
+                
+                <button type="button" onclick="checkAvailability()" style="background-color: #2E7D32; color: white; border: none; padding: 10px; border-radius: 8px; cursor: pointer; width: 100%; margin-top: 10px;">Check Available Dates</button>
+                
                 <div id="msg"></div>
             </form>
         </div>
@@ -153,22 +156,34 @@
     </footer>
 
     <script>
-        function checkAvailability() {
-    const name = document.getElementById('name').value;
-    const date = document.getElementById('date').value;
-    const pkg = document.getElementById('package').value;
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
 
-    if (!date || !name) {
-        alert('Please enter your name and travel date.');
-        return;
-    }
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const date = document.getElementById('date').value;
+            const pkg = document.getElementById('package').value;
 
-    const msg = `Hello, my name is ${name}. I want to check availability for ${pkg} on ${date}.`;
-    const url = `https://wa.me/917510488202?text=${encodeURIComponent(msg)}`;
-    window.open(url, '_blank');
-}
+            const text = `Hello, my name is ${name}. My phone number is ${phone}. I want to book the ${pkg} on ${date}.`;
+            const url = `https://wa.me/917510488202?text=${encodeURIComponent(text)}`;
 
+            window.open(url, '_blank');
         });
+
+        function checkAvailability() {
+            const name = document.getElementById('name').value;
+            const date = document.getElementById('date').value;
+            const pkg = document.getElementById('package').value;
+
+            if (!date || !name) {
+                alert('Please enter your name and travel date.');
+                return;
+            }
+
+            const msg = `Hello, my name is ${name}. I want to check availability for ${pkg} on ${date}.`;
+            const url = `https://wa.me/917510488202?text=${encodeURIComponent(msg)}`;
+            window.open(url, '_blank');
+        }
     </script>
 </body>
 </html>
