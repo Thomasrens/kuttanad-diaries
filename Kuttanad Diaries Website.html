@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuttanad Diaries | Shikara Boat Tours & Backwater Homestay in Alappuzha</title>
+  <meta name="description" content="Discover Alappuzha's magic with Kuttanad Diaries. Authentic Shikara boat tours and warm backwater homestays in the heart of Kuttanad, Kerala." />
+
+  <!-- Google Fonts: Playfair Display (Headings) & Plus Jakarta Sans (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Custom Tailwind Theme Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emeraldDeep: '#1B4332',
+            emeraldMid: '#2D6A4F',
+            sunsetAmber: '#D98A2B',
+            sunsetGold: '#E9A84C',
+            creamBg: '#FAF7F0',
+            creamDark: '#F1E9DA',
+            teakBrown: '#5C3A21',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Subtle custom utilities for smooth transitions and hero pattern */
+    .hero-bg {
+      background: linear-gradient(135deg, rgba(27, 67, 50, 0.92) 0%, rgba(27, 67, 50, 0.78) 48%, rgba(92, 58, 33, 0.85) 100%),
+                  radial-gradient(circle at 80% 20%, rgba(233, 168, 76, 0.35), transparent 55%);
+    }
+    .gallery-card:hover .gallery-zoom {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body class="bg-creamBg text-stone-800 font-sans antialiased selection:bg-sunsetGold/30 selection:text-emeraldDeep">
+
+  <!-- =====================================================================
+       1. STICKY NAVIGATION BAR
+  ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-creamBg/95 backdrop-blur-md border-b border-teakBrown/10 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Brand Logo -->
+        <a href="#home" class="flex items-center gap-2.5 group">
+          <span class="w-9 h-9 rounded-full bg-emeraldDeep text-sunsetGold flex items-center justify-center shadow-sm group-hover:bg-teakBrown transition-colors">
+            <!-- Palm / Boat Minimal Icon -->
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 17c2.5 1.5 5.5 1.5 9 0s6.5-1.5 9 0M5 13l7-9 7 9H5z" />
+            </svg>
+          </span>
+          <div class="leading-tight">
+            <span class="font-serif text-xl sm:text-2xl font-bold text-emeraldDeep tracking-tight block">Kuttanad Diaries</span>
+            <span class="text-[11px] uppercase tracking-widest text-teakBrown/80 font-medium hidden sm:block">Alappuzha, Kerala</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-stone-700">
+          <a href="#home" class="hover:text-emeraldDeep transition-colors">Home</a>
+          <a href="#shikara" class="hover:text-emeraldDeep transition-colors">Shikara Tours</a>
+          <a href="#homestay" class="hover:text-emeraldDeep transition-colors">Homestay</a>
+          <a href="#gallery" class="hover:text-emeraldDeep transition-colors">Gallery</a>
+          <a href="#availability" class="px-5 py-2.5 rounded-full bg-emeraldDeep text-creamBg font-semibold hover:bg-emeraldMid shadow-sm hover:shadow transition-all">
+            Check Availability
+          </a>
+        </nav>
+
+        <!-- Mobile Hamburger Button -->
+        <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" aria-expanded="false"
+          class="md:hidden p-2.5 rounded-xl text-emeraldDeep hover:bg-creamDark transition-colors">
+          <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-creamBg border-t border-teakBrown/10 px-4 pt-3 pb-5 space-y-2 shadow-lg">
+      <a href="#home" class="mobile-nav-link block px-4 py-3 rounded-xl text-stone-700 font-medium hover:bg-creamDark hover:text-emeraldDeep">Home</a>
+      <a href="#shikara" class="mobile-nav-link block px-4 py-3 rounded-xl text-stone-700 font-medium hover:bg-creamDark hover:text-emeraldDeep">Shikara Tours</a>
+      <a href="#homestay" class="mobile-nav-link block px-4 py-3 rounded-xl text-stone-700 font-medium hover:bg-creamDark hover:text-emeraldDeep">Homestay</a>
+      <a href="#gallery" class="mobile-nav-link block px-4 py-3 rounded-xl text-stone-700 font-medium hover:bg-creamDark hover:text-emeraldDeep">Gallery</a>
+      <a href="#availability" class="mobile-nav-link block text-center mt-2 px-4 py-3.5 rounded-xl bg-emeraldDeep text-creamBg font-semibold hover:bg-emeraldMid">
+        Check Availability
+      </a>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       2. HERO SECTION
+  ===================================================================== -->
+  <section id="home" class="relative hero-bg text-creamBg overflow-hidden">
+    <!-- Optional: You can place your own hero photo at images/backwater-view.jpg -->
+    <img src="images/backwater-view.jpg" alt="Kuttanad Backwaters"
+      onerror="this.style.display='none'"
+      class="absolute inset-0 w-full h-full object-cover opacity-30 mix-blend-overlay pointer-events-none" />
+
+    <!-- Subtle Decorative Water Waves at Bottom -->
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-24 sm:py-32 lg:py-36">
+      <div class="max-w-2xl">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sunsetGold/20 border border-sunsetGold/40 text-sunsetGold text-xs sm:text-sm font-semibold tracking-wide mb-6">
+          <span class="w-2 h-2 rounded-full bg-sunsetGold animate-pulse"></span>
+          Kuttanad • Alappuzha, Kerala
+        </span>
+
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight mb-6">
+          Discover Alappuzha's <span class="text-sunsetGold italic">Magic</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-creamBg/90 leading-relaxed mb-9 max-w-xl">
+          Authentic Shikara boat tours &amp; warm backwater homestays in the heart of Kuttanad. Slow down to golden sunsets, palm-lined canals, and genuine Kerala hospitality.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a href="#availability"
+            class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-sunsetAmber hover:bg-sunsetGold text-white font-semibold shadow-lg hover:shadow-xl transition-all">
+            Check Availability
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </a>
+          <a href="#homestay"
+            class="inline-flex items-center justify-center px-7 py-4 rounded-xl bg-creamBg/10 hover:bg-creamBg/20 border border-creamBg/35 text-creamBg font-semibold backdrop-blur-sm transition-all">
+            Explore Homestay
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       3. SHIKARA BOAT TOURS SECTION
+  ===================================================================== -->
+  <section id="shikara" class="py-16 sm:py-24 bg-creamBg">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+        <span class="text-xs sm:text-sm font-bold uppercase tracking-widest text-sunsetAmber">Backwater Experiences</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-emeraldDeep mt-2 mb-4">
+          Authentic Shikara Boat Tours
+        </h2>
+        <p class="text-stone-600 leading-relaxed">
+          Glide quietly through Kuttanad's emerald waterways in a traditional covered Shikara boat. Unlike large houseboats, our Shikaras reach the most intimate, untouched village canals.
+        </p>
+      </div>
+
+      <!-- 3 Feature Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+        <!-- Card 1 -->
+        <div class="bg-white rounded-2xl p-7 border border-teakBrown/10 shadow-sm hover:shadow-md transition-all">
+          <div class="w-12 h-12 rounded-xl bg-emeraldDeep/10 text-emeraldDeep flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 15c2.5 1.5 5.5 1.5 9 0s6.5-1.5 9 0M3 19c2.5 1.5 5.5 1.5 9 0s6.5-1.5 9 0M12 3v8m0 0l-3-3m3 3l3-3" />
+            </svg>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-emeraldDeep mb-2.5">Narrow Village Canals</h3>
+          <p class="text-sm text-stone-600 leading-relaxed">
+            Explore serene, shaded canals lined with coconut palms, lush paddy fields, and vibrant local village life far from crowded tourist routes.
+          </p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-white rounded-2xl p-7 border border-teakBrown/10 shadow-sm hover:shadow-md transition-all">
+          <div class="w-12 h-12 rounded-xl bg-sunsetAmber/15 text-sunsetAmber flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364-6.364l-1.414 1.414M7.05 16.95l-1.414 1.414m12.728 0l-1.414-1.414M7.05 7.05L5.636 5.636M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-emeraldDeep mb-2.5">Golden Hour Cruises</h3>
+          <p class="text-sm text-stone-600 leading-relaxed">
+            Choose a misty sunrise ride with birdsong or a magical sunset cruise as the Alappuzha backwaters glow in warm amber and gold.
+          </p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-white rounded-2xl p-7 border border-teakBrown/10 shadow-sm hover:shadow-md transition-all">
+          <div class="w-12 h-12 rounded-xl bg-teakBrown/10 text-teakBrown flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-emeraldDeep mb-2.5">Authentic Local Stops</h3>
+          <p class="text-sm text-stone-600 leading-relaxed">
+            Pause along the banks for fresh tender coconut, traditional Kerala tea and snacks, and authentic local stories guided by Kuttanad natives.
+          </p>
+        </div>
+      </div>
+
+      <!-- Quick Shikara WhatsApp CTA -->
+      <div class="mt-10 text-center">
+        <button type="button" onclick="quickShikaraEnquiry()"
+          class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-emeraldDeep hover:bg-emeraldMid text-creamBg font-semibold shadow-sm hover:shadow transition-all">
+          <svg class="w-5 h-5 text-sunsetGold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+          </svg>
+          Enquire for Shikara Boat Ride on WhatsApp
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       4. BACKWATER HOMESTAY SECTION
+  ===================================================================== -->
+  <section id="homestay" class="py-16 sm:py-24 bg-creamDark/60 border-y border-teakBrown/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left Description Column -->
+        <div class="lg:col-span-6">
+          <span class="text-xs sm:text-sm font-bold uppercase tracking-widest text-sunsetAmber">Stay by the Water</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-emeraldDeep mt-2 mb-5 leading-snug">
+            Backwater Homestay by Kuttanad Diaries
+          </h2>
+          <p class="text-stone-700 leading-relaxed mb-4">
+            Nestled amidst lush coconut palms along the tranquil banks of the Alappuzha backwaters, our traditional two-story Kerala homestay offers a peaceful escape from the rush of city life.
+          </p>
+          <p class="text-stone-600 leading-relaxed mb-8">
+            Wake up to gentle backwater breezes, unwind on our spacious open rooftop terrace overlooking passing boats and palm-fringed canals, and enjoy warm, homely hospitality. Whether you're traveling with family, friends, or as a couple, it's the perfect base to experience Kuttanad like a local.
+          </p>
+
+          <a href="#availability"
+            class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-teakBrown hover:bg-emeraldDeep text-creamBg font-semibold shadow-sm transition-colors">
+            Check Homestay Dates
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- Right Highlights & Amenities Grid -->
+        <div class="lg:col-span-6">
+          <div class="bg-white rounded-2xl p-6 sm:p-8 border border-teakBrown/10 shadow-sm">
+            <h3 class="font-serif text-xl font-bold text-emeraldDeep mb-6 pb-3 border-b border-stone-100">
+              Homestay Highlights &amp; Amenities
+            </h3>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <!-- Amenity 1 -->
+              <div class="flex items-start gap-3.5">
+                <span class="w-10 h-10 shrink-0 rounded-xl bg-emeraldDeep/10 text-emeraldDeep flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+                  </svg>
+                </span>
+                <div>
+                  <h4 class="font-semibold text-stone-800 text-sm">Panoramic Backwater Terrace</h4>
+                  <p class="text-xs text-stone-500 mt-0.5">Spacious rooftop overlooking canals &amp; boats.</p>
+                </div>
+              </div>
+
+              <!-- Amenity 2 -->
+              <div class="flex items-start gap-3.5">
+                <span class="w-10 h-10 shrink-0 rounded-xl bg-sunsetAmber/15 text-sunsetAmber flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0h6" />
+                  </svg>
+                </span>
+                <div>
+                  <h4 class="font-semibold text-stone-800 text-sm">Air-Conditioned Double Bedrooms</h4>
+                  <p class="text-xs text-stone-500 mt-0.5">Clean, airy AC rooms with garden views.</p>
+                </div>
+              </div>
+
+              <!-- Amenity 3 -->
+              <div class="flex items-start gap-3.5">
+                <span class="w-10 h-10 shrink-0 rounded-xl bg-teakBrown/10 text-teakBrown flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z" />
+                  </svg>
+                </span>
+                <div>
+                  <h4 class="font-semibold text-stone-800 text-sm">Traditional Kerala Dining Hall</h4>
+                  <p class="text-xs text-stone-500 mt-0.5">Bright, spacious hall for homely meals.</p>
+                </div>
+              </div>
+
+              <!-- Amenity 4 -->
+              <div class="flex items-start gap-3.5">
+                <span class="w-10 h-10 shrink-0 rounded-xl bg-emeraldDeep/10 text-emeraldDeep flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </span>
+                <div>
+                  <h4 class="font-semibold text-stone-800 text-sm">Peaceful Courtyard &amp; Parking</h4>
+                  <p class="text-xs text-stone-500 mt-0.5">Lush green surroundings &amp; safe parking.</p>
+                </div>
+              </div>
+
+              <!-- Amenity 5 (Full width on mobile/sm) -->
+              <div class="flex items-start gap-3.5 sm:col-span-2 pt-2 border-t border-stone-100">
+                <span class="w-10 h-10 shrink-0 rounded-xl bg-sunsetAmber/15 text-sunsetAmber flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 17c2.5 1.5 5.5 1.5 9 0s6.5-1.5 9 0M5 13l7-9 7 9H5z" />
+                  </svg>
+                </span>
+                <div>
+                  <h4 class="font-semibold text-stone-800 text-sm">Direct Shikara Boating Access</h4>
+                  <p class="text-xs text-stone-500 mt-0.5">Seamless sunrise &amp; sunset Shikara boat tours arranged right from the homestay.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       5. HOMESTAY PHOTO GALLERY SECTION
+       HOW TO ADD YOUR PHOTOS:
+       Create a folder named "images" next to this index.html file and save
+       your 6 homestay photos with the exact filenames shown below:
+         1. images/backwater-view.jpg
+         2. images/homestay-exterior.jpg
+         3. images/ac-bedroom-1.jpg
+         4. images/ac-bedroom-2.jpg
+         5. images/dining-hall.jpg
+         6. images/terrace-view.jpg
+  ===================================================================== -->
+  <section id="gallery" class="py-16 sm:py-24 bg-creamBg">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs sm:text-sm font-bold uppercase tracking-widest text-sunsetAmber">Inside &amp; Around</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-emeraldDeep mt-2 mb-3">
+          Homestay Photo Gallery
+        </h2>
+        <p class="text-stone-600 text-sm sm:text-base">
+          Take a glimpse of our rooms, rooftop backwater views, and serene Kerala surroundings. Click any photo to view larger.
+        </p>
+      </div>
+
+      <!-- 6-Card Responsive Photo Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Photo 1: Rooftop Backwater View -->
+        <div class="gallery-card group relative rounded-2xl overflow-hidden shadow-sm border border-teakBrown/10 cursor-pointer aspect-[4/3] bg-gradient-to-br from-emeraldDeep via-emeraldMid to-teakBrown"
+          onclick="openLightbox('images/backwater-view.jpg', 'Rooftop Backwater View', 'Panoramic views of the Alappuzha backwaters and passing boats from our terrace.')">
+          <!-- Graceful Styled Fallback (visible if local image is not yet added) -->
+          <div class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center text-creamBg/90">
+            <svg class="w-10 h-10 text-sunsetGold mb-2 opacity-90" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 17c2.5 1.5 5.5 1.5 9 0s6.5-1.5 9 0M12 3v4m6.364 1.636l-2.828 2.828M5.636 8.636l2.828 2.828" />
+            </svg>
+            <span class="font-serif text-lg font-semibold">Rooftop Backwater View</span>
+            <span class="text-xs text-creamBg/70 mt-1">images/backwater-view.jpg</span>
+          </div>
+          <!-- Replace with your actual photo at images/backwater-view.jpg -->
+          <img src="images/backwater-view.jpg" alt="Rooftop Backwater View"
+            onerror="this.style.display='none'"
+            class="gallery-zoom relative z-10 w-full h-full object-cover transition-transform duration-500" />
+          <div class="absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-black/75 via-black/30 to-transparent p-4">
+            <p class="text-white font-semibold text-sm">Rooftop Backwater View</p>
+          </div>
+        </div>
+
+        <!-- Photo 2: Two-Story Homestay Exterior -->
+        <div class="gallery-card group relative rounded-2xl overflow-hidden shadow-sm border border-teakBrown/10 cursor-pointer aspect-[4/3] bg-gradient-to-br from-teakBrown via-emeraldDeep to-emeraldMid"
+          onclick="openLightbox('images/homestay-exterior.jpg', 'Two-Story Homestay Exterior', 'Our traditional Kerala two-story homestay surrounded by lush coconut palms.')">
+          <div class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center text-creamBg/90">
+            <svg class="w-10 h-10 text-sunsetGold mb-2 opacity-90" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0h6" />
+            </svg>
+            <span class="font-serif text-lg font-semibold">Two-Story Homestay Exterior</span>
+            <span class="text-xs text-creamBg/70 mt-1">images/homestay-exterior.jpg</span>
+          </div>
+          <!-- Replace with your actual photo at images/homestay-exterior.jpg -->
+          <img src="images/homestay-exterior.jpg" alt="Two-Story Homestay Exterior"
+            onerror="this.style.display='none'"
+            class="gallery-zoom relative z-10 w-full h-full object-cover transition-transform duration-500" />
+          <div class="absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-black/75 via-black/30 to-transparent p-4">
+            <p class="text-white font-semibold text-sm">Two-Story Homestay Exterior</p>
+          </div>
+        </div>
+
+        <!-- Photo 3: AC Double Bedroom -->
+        <div class="gallery-card group relative rounded-2xl overflow-hidden shadow-sm border border-teakBrown/10 cursor-pointer aspect-[4/3] bg-gradient-to-br from-emeraldMid via-emeraldDeep to-stone-800"
+          onclick="openLightbox('images/ac-bedroom-1.jpg', 'AC Double Bedroom', 'Spacious air-conditioned bedroom with comfortable bedding and garden views.')">
+          <div class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center text-creamBg/90">
+            <svg class="w-10 h-10 text-sunsetGold mb-2 opacity-90" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 12h16M4 12v6m16-6v6M6 12V8a2 2 0 012-2h8a2 2 0 012 2v4" />
+            </svg>
+            <span class="font-serif text-lg font-semibold">AC Double Bedroom</span>
+            <span class="text-xs text-creamBg/70 mt-1">images/ac-bedroom-1.jpg</span>
+          </div>
+          <!-- Replace with your actual photo at images/ac-bedroom-1.jpg -->
+          <img src="images/ac-bedroom-1.jpg" alt="AC Double Bedroom"
+            onerror="this.style.display='none'"
+            class="gallery-zoom relative z-10 w-full h-full object-cover transition-transform duration-500" />
+          <div class="absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-black/75 via-black/30 to-transparent p-4">
+            <p class="text-white font-semibold text-sm">AC Double Bedroom</p>
+          </div>
+        </div>
+
+        <!-- Photo 4: Cozy Guest Room -->
+        <div class="gallery-card group relative rounded-2xl overflow-hidden shadow-sm border border-teakBrown/10 cursor-pointer aspect-[4/3] bg-gradient-to-br from-teakBrown via-sunsetAmber/80 to-emeraldDeep"
+          onclick="openLightbox('images/ac-bedroom-2.jpg', 'Cozy Guest Room', 'Clean, airy guest room with warm natural light and wooden accents.')">
+          <div class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center text-creamBg/90">
+            <svg class="w-10 h-10 text-sunsetGold mb-2 opacity-90" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 12h16M4 12v6m16-6v6M6 12V8a2 2 0 012-2h8a2 2 0 012 2v4" />
+            </svg>
+            <span class="font-serif text-lg font-semibold">Cozy Guest Room</span>
+            <span class="text-xs text-creamBg/70 mt-1">images/ac-bedroom-2.jpg</span>
+          </div>
+          <!-- Replace with your actual photo at images/ac-bedroom-2.jpg -->
+          <img src="images/ac-bedroom-2.jpg" alt="Cozy Guest Room"
+            onerror="this.style.display='none'"
+            class="gallery-zoom relative z-10 w-full h-full object-cover transition-transform duration-500" />
+          <div class="absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-black/75 via-black/30 to-transparent p-4">
+            <p class="text-white font-semibold text-sm">Cozy Guest Room</p>
+          </div>
+        </div>
+
+        <!-- Photo 5: Traditional Dining Hall -->
+        <div class="gallery-card group relative rounded-2xl overflow-hidden shadow-sm border border-teakBrown/10 cursor-pointer aspect-[4/3] bg-gradient-to-br from-sunsetAmber/90 via-teakBrown to-emeraldDeep"
+          onclick="openLightbox('images/dining-hall.jpg', 'Traditional Dining Hall', 'Bright Kerala-style dining area where families and friends gather for homely meals.')">
+          <div class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center text-creamBg/90">
+            <svg class="w-10 h-10 text-sunsetGold mb-2 opacity-90" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M5 10v8m14-8v8M9 10V6m6 4V6" />
+            </svg>
+            <span class="font-serif text-lg font-semibold">Traditional Dining Hall</span>
+            <span class="text-xs text-creamBg/70 mt-1">images/dining-hall.jpg</span>
+          </div>
+          <!-- Replace with your actual photo at images/dining-hall.jpg -->
+          <img src="images/dining-hall.jpg" alt="Traditional Dining Hall"
+            onerror="this.style.display='none'"
+            class="gallery-zoom relative z-10 w-full h-full object-cover transition-transform duration-500" />
+          <div class="absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-black/75 via-black/30 to-transparent p-4">
+            <p class="text-white font-semibold text-sm">Traditional Dining Hall</p>
+          </div>
+        </div>
+
+        <!-- Photo 6: Palm-Fringed Canal Terrace -->
+        <div class="gallery-card group relative rounded-2xl overflow-hidden shadow-sm border border-teakBrown/10 cursor-pointer aspect-[4/3] bg-gradient-to-br from-emeraldDeep via-emeraldMid to-sunsetAmber/70"
+          onclick="openLightbox('images/terrace-view.jpg', 'Palm-Fringed Canal Terrace', 'Unwind with evening tea on the open terrace overlooking calm Kuttanad canals.')">
+          <div class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center text-creamBg/90">
+            <svg class="w-10 h-10 text-sunsetGold mb-2 opacity-90" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364-6.364l-1.414 1.414M7.05 16.95l-1.414 1.414" />
+            </svg>
+            <span class="font-serif text-lg font-semibold">Palm-Fringed Canal Terrace</span>
+            <span class="text-xs text-creamBg/70 mt-1">images/terrace-view.jpg</span>
+          </div>
+          <!-- Replace with your actual photo at images/terrace-view.jpg -->
+          <img src="images/terrace-view.jpg" alt="Palm-Fringed Canal Terrace"
+            onerror="this.style.display='none'"
+            class="gallery-zoom relative z-10 w-full h-full object-cover transition-transform duration-500" />
+          <div class="absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-black/75 via-black/30 to-transparent p-4">
+            <p class="text-white font-semibold text-sm">Palm-Fringed Canal Terrace</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       6. INTERACTIVE "CHECK AVAILABILITY" BOOKING ENQUIRY SECTION
+  ===================================================================== -->
+  <section id="availability" class="py-16 sm:py-24 bg-emeraldDeep text-creamBg relative overflow-hidden">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="text-center max-w-xl mx-auto mb-10">
+        <span class="text-xs sm:text-sm font-bold uppercase tracking-widest text-sunsetGold">Plan Your Getaway</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2 mb-3">
+          Check Availability
+        </h2>
+        <p class="text-creamBg/80 text-sm sm:text-base">
+          Choose your experience and dates below. Send your enquiry directly to our WhatsApp or Instagram DM for instant confirmation.
+        </p>
+      </div>
+
+      <!-- Booking Form Card -->
+      <div class="bg-creamBg text-stone-800 rounded-3xl p-6 sm:p-10 shadow-2xl border border-sunsetGold/20">
+        <form id="availabilityForm" novalidate class="space-y-5">
+          <!-- Experience Type -->
+          <div>
+            <label for="experienceType" class="block text-sm font-semibold text-emeraldDeep mb-2">
+              Select Experience
+            </label>
+            <select id="experienceType" name="experienceType" required
+              class="w-full px-4 py-3.5 rounded-xl bg-white border border-stone-300 text-stone-800 font-medium focus:outline-none focus:ring-2 focus:ring-emeraldDeep focus:border-emeraldDeep transition">
+              <option value="Backwater Homestay">Backwater Homestay</option>
+              <option value="Shikara Boat Tour">Shikara Boat Tour</option>
+              <option value="Homestay + Shikara Combo">Homestay + Shikara Combo</option>
+            </select>
+          </div>
+
+          <!-- Guest Name & Number of Guests -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="guestName" class="block text-sm font-semibold text-emeraldDeep mb-2">
+                Your Name *
+              </label>
+              <input type="text" id="guestName" name="guestName" required placeholder="e.g., Rahul Nair"
+                class="w-full px-4 py-3.5 rounded-xl bg-white border border-stone-300 text-stone-800 focus:outline-none focus:ring-2 focus:ring-emeraldDeep focus:border-emeraldDeep transition" />
+            </div>
+
+            <div>
+              <label for="guestCount" class="block text-sm font-semibold text-emeraldDeep mb-2">
+                Number of Guests *
+              </label>
+              <input type="number" id="guestCount" name="guestCount" min="1" max="20" value="2" required
+                class="w-full px-4 py-3.5 rounded-xl bg-white border border-stone-300 text-stone-800 focus:outline-none focus:ring-2 focus:ring-emeraldDeep focus:border-emeraldDeep transition" />
+            </div>
+          </div>
+
+          <!-- Check-in & Check-out Dates -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="checkInDate" class="block text-sm font-semibold text-emeraldDeep mb-2">
+                Check-in / Tour Date *
+              </label>
+              <input type="date" id="checkInDate" name="checkInDate" required
+                class="w-full px-4 py-3.5 rounded-xl bg-white border border-stone-300 text-stone-800 focus:outline-none focus:ring-2 focus:ring-emeraldDeep focus:border-emeraldDeep transition" />
+            </div>
+
+            <div>
+              <label for="checkOutDate" class="block text-sm font-semibold text-emeraldDeep mb-2">
+                Check-out Date
+              </label>
+              <input type="date" id="checkOutDate" name="checkOutDate"
+                class="w-full px-4 py-3.5 rounded-xl bg-white border border-stone-300 text-stone-800 focus:outline-none focus:ring-2 focus:ring-emeraldDeep focus:border-emeraldDeep transition" />
+            </div>
+          </div>
+
+          <!-- Optional Special Requests -->
+          <div>
+            <label for="specialRequests" class="block text-sm font-semibold text-emeraldDeep mb-2">
+              Special Requests <span class="font-normal text-stone-500">(Optional)</span>
+            </label>
+            <textarea id="specialRequests" name="specialRequests" rows="3"
+              placeholder="e.g., Sunset Shikara ride, Kerala breakfast, early check-in..."
+              class="w-full px-4 py-3 rounded-xl bg-white border border-stone-300 text-stone-800 focus:outline-none focus:ring-2 focus:ring-emeraldDeep focus:border-emeraldDeep transition"></textarea>
+          </div>
+
+          <!-- Inline Validation Message Box -->
+          <div id="formFeedback" class="hidden px-4 py-3 rounded-xl text-sm font-medium"></div>
+
+          <!-- Action Buttons -->
+          <div class="pt-2 space-y-3">
+            <button type="submit"
+              class="w-full flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-[#25D366] hover:bg-[#1fb858] text-white font-bold text-base shadow-md hover:shadow-lg transition-all">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5.016L2 22l5.156-1.359a9.923 9.923 0 004.875 1.281c5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.016-1.312-4.984-4.375-5.141-4.578-.141-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375s.406 0 .594.016c.188.016.438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.094.203-.156.328-.313.5-.156.172-.313.391-.453.516-.156.141-.313.297-.141.594.172.297.781 1.281 1.672 2.078 1.156 1.031 2.125 1.344 2.422 1.5.297.141.469.125.641-.078.172-.203.75-.875.953-1.172.203-.297.406-.25.672-.156.266.094 1.719.813 2.016.953.297.156.484.219.563.344.078.125.078.734-.172 1.438z"/>
+              </svg>
+              Check Availability on WhatsApp
+            </button>
+
+            <a id="instagramDmBtn" href="#" target="_blank" rel="noopener noreferrer"
+              class="w-full flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white hover:bg-creamDark text-emeraldDeep border-2 border-emeraldDeep/20 font-semibold text-sm sm:text-base transition-all">
+              <svg class="w-5 h-5 text-sunsetAmber" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+              Or Enquire via Instagram DM
+            </a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       7. FOOTER
+  ===================================================================== -->
+  <footer class="bg-[#132E22] text-creamBg/80 py-12 border-t border-creamBg/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+        <div>
+          <span class="font-serif text-2xl font-bold text-creamBg block mb-2">Kuttanad Diaries</span>
+          <p class="text-sm text-creamBg/70 leading-relaxed">
+            Authentic Shikara boat tours &amp; serene backwater homestay experiences in Kuttanad, Alappuzha, Kerala.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-semibold text-creamBg text-sm uppercase tracking-wider mb-3">Quick Links</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#home" class="hover:text-sunsetGold transition-colors">Home</a></li>
+            <li><a href="#shikara" class="hover:text-sunsetGold transition-colors">Shikara Boat Tours</a></li>
+            <li><a href="#homestay" class="hover:text-sunsetGold transition-colors">Backwater Homestay</a></li>
+            <li><a href="#gallery" class="hover:text-sunsetGold transition-colors">Photo Gallery</a></li>
+            <li><a href="#availability" class="hover:text-sunsetGold transition-colors">Check Availability</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-semibold text-creamBg text-sm uppercase tracking-wider mb-3">Location &amp; Contact</h4>
+          <p class="text-sm text-creamBg/75 mb-3">Kuttanad, Alappuzha, Kerala, India</p>
+          <div class="flex flex-wrap gap-3">
+            <a id="footerWhatsapp" href="#" target="_blank" rel="noopener noreferrer"
+              class="px-4 py-2 rounded-lg bg-creamBg/10 hover:bg-sunsetAmber text-creamBg text-xs font-semibold transition-colors">
+              WhatsApp Us
+            </a>
+            <a id="footerInstagram" href="#" target="_blank" rel="noopener noreferrer"
+              class="px-4 py-2 rounded-lg bg-creamBg/10 hover:bg-sunsetAmber text-creamBg text-xs font-semibold transition-colors">
+              Instagram DM
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-10 pt-6 border-t border-creamBg/10 text-center text-xs text-creamBg/60">
+        &copy; <span id="currentYear"></span> Kuttanad Diaries. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       LIGHTBOX MODAL FOR PHOTO GALLERY
+  ===================================================================== -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4"
+    onclick="closeLightbox(event)">
+    <div class="relative max-w-3xl w-full bg-creamBg rounded-2xl overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+      <button type="button" onclick="closeLightbox()" aria-label="Close Preview"
+        class="absolute top-3 right-3 z-30 w-10 h-10 rounded-full bg-black/60 hover:bg-black/80 text-white flex items-center justify-center transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div class="relative bg-emeraldDeep min-h-[260px] sm:min-h-[380px] flex items-center justify-center">
+        <div id="lightboxFallback" class="hidden flex-col items-center justify-center p-10 text-center text-creamBg">
+          <p class="font-serif text-2xl font-bold text-sunsetGold mb-2" id="lightboxFallbackTitle"></p>
+          <p class="text-sm text-creamBg/80">Add your photo to the <code class="bg-black/30 px-2 py-0.5 rounded">images/</code> folder to display it here.</p>
+        </div>
+        <img id="lightboxImg" src="" alt="" class="w-full max-h-[70vh] object-contain" />
+      </div>
+
+      <div class="p-5 bg-creamBg">
+        <h3 id="lightboxTitle" class="font-serif text-xl font-bold text-emeraldDeep"></h3>
+        <p id="lightboxDesc" class="text-sm text-stone-600 mt-1"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT: CONFIG, MENU, LIGHTBOX & WHATSAPP / INSTAGRAM ENQUIRY
+  ===================================================================== -->
+  <script>
+    // =========================================================================
+    // SITE CONFIGURATION — UPDATE YOUR CONTACT DETAILS HERE
+    // =========================================================================
+    const SITE_CONFIG = {
+      whatsappNumber: "91XXXXXXXXXX",       // Replace with your 10-digit number with 91 prefix (e.g., "919876543210")
+      instagramUsername: "YOUR_INSTAGRAM_USERNAME" // Replace with your Instagram handle (without @)
+    };
+
+    document.addEventListener("DOMContentLoaded", () => {
+      // 1. Set Copyright Year
+      document.getElementById("currentYear").textContent = new Date().getFullYear();
+
+      // 2. Wire up Instagram & Footer Contact Links from SITE_CONFIG
+      const igUrl = `https://ig.me/m/${SITE_CONFIG.instagramUsername}`;
+      const waDirectUrl = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent("Hello Kuttanad Diaries! I would like to know more about your homestay and Shikara boat tours.")}`;
+
+      document.getElementById("instagramDmBtn").href = igUrl;
+      document.getElementById("footerInstagram").href = igUrl;
+      document.getElementById("footerWhatsapp").href = waDirectUrl;
+
+      // 3. Mobile Hamburger Menu Toggle
+      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      const mobileMenu = document.getElementById("mobileMenu");
+      const menuIconOpen = document.getElementById("menuIconOpen");
+      const menuIconClose = document.getElementById("menuIconClose");
+
+      mobileMenuBtn.addEventListener("click", () => {
+        const isHidden = mobileMenu.classList.toggle("hidden");
+        mobileMenuBtn.setAttribute("aria-expanded", String(!isHidden));
+        menuIconOpen.classList.toggle("hidden", !isHidden);
+        menuIconClose.classList.toggle("hidden", isHidden);
+      });
+
+      // Close mobile menu when a link is tapped
+      document.querySelectorAll(".mobile-nav-link").forEach((link) => {
+        link.addEventListener("click", () => {
+          mobileMenu.classList.add("hidden");
+          mobileMenuBtn.setAttribute("aria-expanded", "false");
+          menuIconOpen.classList.remove("hidden");
+          menuIconClose.classList.add("hidden");
+        });
+      });
+
+      // 4. Set Minimum Date to Today for Date Inputs
+      const today = new Date().toISOString().split("T")[0];
+      const checkInInput = document.getElementById("checkInDate");
+      const checkOutInput = document.getElementById("checkOutDate");
+      checkInInput.min = today;
+      checkOutInput.min = today;
+
+      checkInInput.addEventListener("change", () => {
+        if (checkInInput.value) {
+          checkOutInput.min = checkInInput.value;
+          if (checkOutInput.value && checkOutInput.value < checkInInput.value) {
+            checkOutInput.value = checkInInput.value;
+          }
+        }
+      });
+
+      // 5. Handle Check Availability Form Submission -> WhatsApp
+      const form = document.getElementById("availabilityForm");
+      const feedback = document.getElementById("formFeedback");
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        feedback.classList.add("hidden");
+
+        const experience = document.getElementById("experienceType").value;
+        const name = document.getElementById("guestName").value.trim();
+        const guests = document.getElementById("guestCount").value;
+        const checkIn = checkInInput.value;
+        const checkOut = checkOutInput.value;
+        const requests = document.getElementById("specialRequests").value.trim();
+
+        if (!name || !checkIn || !guests) {
+          feedback.textContent = "Please fill in your name, check-in date, and number of guests.";
+          feedback.className = "px-4 py-3 rounded-xl text-sm font-medium bg-red-50 text-red-700 border border-red-200";
+          feedback.classList.remove("hidden");
+          return;
+        }
+
+        // Build clean WhatsApp message
+        let message = `Hello Kuttanad Diaries! I would like to check availability.\n\n`;
+        message += `*Experience:* ${experience}\n`;
+        message += `*Name:* ${name}\n`;
+        message += `*Guests:* ${guests}\n`;
+        message += `*Check-in / Date:* ${checkIn}\n`;
+        if (checkOut) {
+          message += `*Check-out:* ${checkOut}\n`;
+        }
+        if (requests) {
+          message += `*Special Requests:* ${requests}\n`;
+        }
+
+        const whatsappUrl = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+        window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+
+        feedback.textContent = "Opening WhatsApp with your enquiry details...";
+        feedback.className = "px-4 py-3 rounded-xl text-sm font-medium bg-emerald-50 text-emerald-800 border border-emerald-200";
+        feedback.classList.remove("hidden");
+      });
+    });
+
+    // Quick Shikara Boat Tour WhatsApp Button
+    function quickShikaraEnquiry() {
+      const msg = "Hello Kuttanad Diaries! I would like to enquire about booking a Shikara boat tour in Alappuzha.";
+      window.open(`https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+    }
+
+    // Lightbox Functions
+    function openLightbox(src, title, desc) {
+      const modal = document.getElementById("lightboxModal");
+      const img = document.getElementById("lightboxImg");
+      const fallback = document.getElementById("lightboxFallback");
+      const fallbackTitle = document.getElementById("lightboxFallbackTitle");
+
+      document.getElementById("lightboxTitle").textContent = title;
+      document.getElementById("lightboxDesc").textContent = desc;
+      fallbackTitle.textContent = title;
+
+      img.style.display = "block";
+      fallback.classList.add("hidden");
+      fallback.classList.remove("flex");
+
+      img.onerror = () => {
+        img.style.display = "none";
+        fallback.classList.remove("hidden");
+        fallback.classList.add("flex");
+      };
+      img.src = src;
+      img.alt = title;
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById("lightboxModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    // Close lightbox on Escape key
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeLightbox();
+    });
+  </script>
+</body>
+</html>
